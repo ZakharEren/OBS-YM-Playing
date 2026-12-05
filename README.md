@@ -4,8 +4,7 @@
 плавный прогресс-бар. Данные берутся из системных медиа-контролов Windows
 (SMTC) - без токена, без аккаунта, без API.
 
-![1]([https://i.ytimg.com/vi/1N5IY9Ksc5I/maxresdefault.jpg](https://raw.githubusercontent.com/ZakharEren/OBS-YM-Playing/refs/heads/main/img/obs64_PGmaFhz8wR.jpg))
-
+![OBS]([https://i.ytimg.com/vi/1N5IY9Ksc5I/maxresdefault.jpg](https://raw.githubusercontent.com/ZakharEren/OBS-YM-Playing/refs/heads/main/img/obs64_PGmaFhz8wR.jpg)
 ---
 
 ## Что нужно
