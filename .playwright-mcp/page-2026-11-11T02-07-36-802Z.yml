@@ -1,0 +1,75 @@
+- main [ref=f2e2]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e4]: Настройка плеера
+    - link "← Панель" [ref=f2e5] [cursor=pointer]:
+      - /url: /panel
+  - generic [ref=f2e6]:
+    - iframe [ref=f2e8]:
+      - generic:
+        - main:
+          - generic:
+            - generic: run for the sky
+            - generic:
+              - generic:
+                - generic: 0:37
+                - generic: 3:38
+    - paragraph [ref=f2e9]: Так оверлей выглядит в источнике OBS (420 × 110, фон под ним прозрачный).
+  - generic [ref=f2e10]:
+    - group "Цвета" [ref=f2e11]:
+      - generic [ref=f2e13]:
+        - generic [ref=f2e14]: Акцент (прогресс-бар)
+        - textbox "Акцент (прогресс-бар)" [ref=f2e15] [cursor=pointer]: "#00e5ff"
+      - generic [ref=f2e16]:
+        - generic [ref=f2e17]: Основной текст
+        - textbox "Основной текст" [ref=f2e18] [cursor=pointer]: "#f4f5f7"
+      - generic [ref=f2e19]:
+        - generic [ref=f2e20]: Второстепенный текст
+        - textbox "Второстепенный текст" [ref=f2e21] [cursor=pointer]: "#9ba1aa"
+    - group "Подложка" [ref=f2e22]:
+      - generic [ref=f2e24]:
+        - generic [ref=f2e25]: Цвет
+        - textbox "Цвет" [ref=f2e26] [cursor=pointer]: "#0b0c0e"
+      - generic [ref=f2e27]:
+        - generic [ref=f2e28]:
+          - text: "Прозрачность:"
+          - 'status "Прозрачность: 78" [ref=f2e29]': 78%
+        - slider [ref=f2e30]: "78"
+    - group "Форма и размер" [ref=f2e31]:
+      - generic [ref=f2e33]:
+        - generic [ref=f2e34]:
+          - text: "Скругление:"
+          - 'status "Скругление: 12" [ref=f2e35]': 4px
+        - slider [ref=f2e36]: "4"
+      - generic [ref=f2e37]:
+        - generic [ref=f2e38]:
+          - text: "Размер текста:"
+          - 'status "Размер текста: 100" [ref=f2e39]': 120%
+        - slider [ref=f2e40]: "120"
+    - group "Элементы" [ref=f2e41]:
+      - generic [ref=f2e43] [cursor=pointer]:
+        - checkbox "Обложка" [ref=f2e44]
+        - text: Обложка
+      - generic [ref=f2e45] [cursor=pointer]:
+        - checkbox "Прогресс-бар и время" [checked] [ref=f2e46]
+        - text: Прогресс-бар и время
+      - generic [ref=f2e47] [cursor=pointer]:
+        - checkbox "Исполнитель" [ref=f2e48]
+        - text: Исполнитель
+    - group "На паузе" [ref=f2e49]:
+      - generic [ref=f2e51] [cursor=pointer]:
+        - radio "Затемнять" [checked] [ref=f2e52]
+        - text: Затемнять
+      - generic [ref=f2e53] [cursor=pointer]:
+        - radio "Скрывать карточку" [ref=f2e54]
+        - text: Скрывать карточку
+      - generic [ref=f2e55] [cursor=pointer]:
+        - radio "Показывать как есть" [ref=f2e56]
+        - text: Показывать как есть
+    - generic [ref=f2e57]:
+      - button "Сохранить" [disabled] [ref=f2e58]
+      - button "Сбросить к стандартным" [ref=f2e59] [cursor=pointer]
+    - paragraph [ref=f2e62]: Сохранено.
+    - paragraph [ref=f2e60]:
+      - text: После сохранения оверлей в OBS подхватит вид в течение пары секунд. Настройки хранятся в
+      - code [ref=f2e61]: overlay-settings.json
+      - text: .

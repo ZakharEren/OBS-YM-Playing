@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card" id="card" data-state="empty" data-pause-mode="dim">
+    <div class="cover" id="cover" data-has-image="false">
+      <span class="cover__placeholder" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 17V5.5l10-2V15"></path>
+          <circle cx="6.5" cy="17" r="2.5"></circle>
+          <circle cx="16.5" cy="15" r="2.5"></circle>
+        </svg>
+      </span>
+      <img class="cover__img" id="cover-a" alt="">
+      <img class="cover__img" id="cover-b" alt="">
+    </div>
+
+    <div class="info">
+      <div class="meta" id="meta">
+        <div class="title" id="title"></div>
+        <div class="artist" id="artist"></div>
+      </div>
+
+      <div class="timeline">
+        <div class="bar">
+          <div class="bar__fill" id="fill"></div>
+        </div>
+        <div class="times">
+          <span class="time" id="elapsed">0:00</span>
+          <span class="time" id="remaining">0:00</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - heading "Управление" [level=1] [ref=e4]
+    - generic [ref=e5]: Пауза
+  - generic [ref=e10]:
+    - paragraph [ref=e11]: run for the sky
+    - paragraph [ref=e12]: Deathbrain
+    - generic [ref=e16]:
+      - generic [ref=e17]: 0:37
+      - generic [ref=e18]: 3:38
+  - generic [ref=e19]:
+    - button "Включить сервер" [disabled] [ref=e20]
+    - button "Выключить сервер" [ref=e21] [cursor=pointer]
+    - button "Перезапустить сервер" [ref=e22] [cursor=pointer]
+    - button "Превью размеров" [ref=e23] [cursor=pointer]
+  - generic [ref=e24]:
+    - generic [ref=e25]: Ссылка для источника «Браузер» в OBS
+    - generic [ref=e26]:
+      - textbox [ref=e27]: http://127.0.0.1:3000/
+      - button "Копировать" [ref=e28] [cursor=pointer]
+    - paragraph [ref=e29]: 420 × 110 · прозрачный фон

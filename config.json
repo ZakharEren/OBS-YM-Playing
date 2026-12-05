@@ -1,0 +1,22 @@
+{
+  "port": 3000,
+
+  "pollMs": 400,
+  "idlePollMs": 4000,
+  "idleAfterMs": 15000,
+  "emptyGraceMs": 1500,
+
+  "players": {
+    "prefer": ["ru.yandex.desktop.music"],
+    "fallbackToAny": true
+  },
+
+  "pause": {
+    "mode": "dim"
+  },
+
+  "lyrics": {
+    "enabled": true,
+    "provider": "lrclib"
+  }
+}

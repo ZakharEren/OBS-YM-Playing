@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing - текст песни</title>
+  <link rel="stylesheet" href="/lyrics.css">
+</head>
+<body>
+  <main class="lyrics" id="lyrics" data-lyrics="loading" data-animation="smooth">
+    <header class="lyrics__head">
+      <div class="lyrics__track">
+        <p class="lyrics__title" id="title">Ничего не играет</p>
+        <p class="lyrics__artist" id="artist"></p>
+      </div>
+      <span class="lyrics__badge" id="badge" hidden></span>
+    </header>
+
+    <section class="lyrics__body" id="body" data-state="empty">
+      <p class="lyrics__message" id="message">Текст появится, когда заиграет трек.</p>
+      <div class="lyrics__lines" id="lines" hidden></div>
+    </section>
+
+    <footer class="lyrics__foot">
+      <span id="source"></span>
+      <a class="lyrics__back" href="/panel">← Панель</a>
+    </footer>
+  </main>
+
+  <script src="/lyrics.js"></script>
+</body>
+</html>

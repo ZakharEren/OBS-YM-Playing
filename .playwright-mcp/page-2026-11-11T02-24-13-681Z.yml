@@ -1,0 +1,86 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: Настройка плеера
+    - link "← Панель" [ref=e5] [cursor=pointer]:
+      - /url: /panel
+  - generic [ref=e6]:
+    - iframe [ref=e8]:
+      - generic:
+        - main:
+          - generic:
+            - generic: BLIZZARD - SUPER SLOWED
+            - generic:
+              - generic:
+                - generic: 0:00
+                - generic: 0:00
+    - paragraph [ref=e9]: Так оверлей выглядит в источнике OBS (420 × 110, фон под ним прозрачный).
+  - generic [ref=e10]:
+    - group "Цвета" [ref=e11]:
+      - generic [ref=e13]:
+        - generic [ref=e14]: Акцент (прогресс-бар)
+        - textbox "Акцент (прогресс-бар)" [ref=e15] [cursor=pointer]: "#ffcc00"
+      - generic [ref=e16]:
+        - generic [ref=e17]: Основной текст
+        - textbox "Основной текст" [ref=e18] [cursor=pointer]: "#f4f5f7"
+      - generic [ref=e19]:
+        - generic [ref=e20]: Второстепенный текст
+        - textbox "Второстепенный текст" [ref=e21] [cursor=pointer]: "#9ba1aa"
+    - group "Подложка" [ref=e22]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: Цвет
+        - textbox "Цвет" [ref=e26] [cursor=pointer]: "#0b0c0e"
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - text: "Прозрачность:"
+          - 'status "Прозрачность: 78" [ref=e29]': 0%
+        - slider [ref=e30]: "0"
+    - group "Форма и размер" [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - text: "Скругление:"
+          - 'status "Скругление: 12" [ref=e35]': 12px
+        - slider [ref=e36]: "12"
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - text: "Размер текста:"
+          - 'status "Размер текста: 100" [ref=e39]': 100%
+        - slider [ref=e40]: "100"
+    - group "Элементы" [ref=e41]:
+      - generic [ref=e43] [cursor=pointer]:
+        - checkbox "Обложка" [checked] [ref=e44]
+        - text: Обложка
+      - generic [ref=e45] [cursor=pointer]:
+        - checkbox "Прогресс-бар и время" [checked] [ref=e46]
+        - text: Прогресс-бар и время
+      - generic [ref=e47] [cursor=pointer]:
+        - checkbox "Исполнитель" [ref=e48]
+        - text: Исполнитель
+      - generic [ref=e49] [cursor=pointer]:
+        - checkbox "Рамка карточки" [checked] [ref=e50]
+        - text: Рамка карточки
+    - group "Видимость" [ref=e51]:
+      - generic [ref=e53] [cursor=pointer]:
+        - checkbox "Только при смене трека" [ref=e54]
+        - text: Только при смене трека
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - text: "Скрывать через:"
+          - 'status "Скрывать через: 5" [ref=e57]': 5с
+        - slider [ref=e58]: "5"
+    - group "На паузе" [ref=e59]:
+      - generic [ref=e61] [cursor=pointer]:
+        - radio "Затемнять" [checked] [ref=e62]
+        - text: Затемнять
+      - generic [ref=e63] [cursor=pointer]:
+        - radio "Скрывать карточку" [ref=e64]
+        - text: Скрывать карточку
+      - generic [ref=e65] [cursor=pointer]:
+        - radio "Показывать как есть" [ref=e66]
+        - text: Показывать как есть
+    - generic [ref=e67]:
+      - button "Сохранить" [disabled] [ref=e68]
+      - button "Сбросить к стандартным" [ref=e69] [cursor=pointer]
+    - paragraph [ref=e70]:
+      - text: После сохранения оверлей в OBS подхватит вид в течение пары секунд. Настройки хранятся в
+      - code [ref=e71]: overlay-settings.json
+      - text: .

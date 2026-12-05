@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing - настройки плеера и текста</title>
+  <link rel="stylesheet" href="/settings.css">
+  <style>
+    .preview--combined .preview__stage iframe { width: 520px; height: 420px; }
+    .field--wide { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <span class="brand">Настройка плеера + текста</span>
+      <a class="back" href="/panel">← Панель</a>
+    </header>
+
+    <section class="preview preview--combined">
+      <div class="preview__stage">
+        <iframe src="/player-lyrics" title="Предпросмотр плеера и текста" width="520" height="420"></iframe>
+      </div>
+      <p class="preview__hint">Общие цвет, подложка, форма и размер берутся из основных настроек плеера.</p>
+    </section>
+
+    <form class="form" id="combined-form" novalidate>
+      <fieldset class="group">
+        <legend class="group__title">Расположение плеера</legend>
+        <label class="field field--wide">
+          <span class="field__name">Где показывать плеер</span>
+          <select class="field__select" id="combined-player-position">
+            <option value="top">Сверху текста</option>
+            <option value="bottom">Снизу текста</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title">Видимость плеера</legend>
+        <label class="check check--wide"><input type="checkbox" id="combined-auto-hide"> Только при смене трека</label>
+        <label class="field field--wide">
+          <span class="field__name">Скрывать через: <output id="combined-auto-hide-sec-out">5с</output></span>
+          <input class="field__range" type="range" id="combined-auto-hide-sec" min="2" max="30" step="1" value="5">
+        </label>
+        <p class="hint hint--wide">Когда плеер скрывается, текст песни плавно занимает его место.</p>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title">Элементы плеера</legend>
+        <label class="check"><input type="checkbox" id="combined-cover" checked> Обложка</label>
+        <label class="check"><input type="checkbox" id="combined-progress" checked> Прогресс-бар и время</label>
+        <label class="check"><input type="checkbox" id="combined-artist" checked> Исполнитель</label>
+        <label class="check"><input type="checkbox" id="combined-border" checked> Рамка карточки</label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend class="group__title">Текст песни</legend>
+        <label class="check"><input type="checkbox" id="combined-lyrics-title" checked> Вывод названия песни</label>
+        <label class="check"><input type="checkbox" id="combined-lyrics-artist" checked> Вывод автора</label>
+        <label class="field field--wide">
+          <span class="field__name">Анимация строк</span>
+          <select class="field__select" id="combined-lyrics-animation">
+            <option value="smooth">Мягкое появление</option>
+            <option value="fade">Растворение</option>
+            <option value="karaoke">Караоке-подсветка</option>
+            <option value="none">Без анимации</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn btn--primary" id="combined-save" type="submit" disabled>Сохранить</button>
+        <button class="btn" id="combined-reset" type="button">Сбросить к стандартным</button>
+      </div>
+      <p class="message" id="combined-message" hidden></p>
+      <p class="hint">Изменения сразу видны в предпросмотре и открытом источнике OBS. Сохраните их, чтобы они остались после перезапуска.</p>
+    </form>
+  </main>
+  <script src="/player-lyrics-settings.js"></script>
+</body>
+</html>

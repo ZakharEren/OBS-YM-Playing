@@ -1,0 +1,44 @@
+/* Страница превью размеров. Палитра, шапка и кнопка «назад» приходят из
+   settings.css - это одна визуальная система с панелью и настройками. */
+
+/* Превью крупного размера (560 px) должно влезать целиком. */
+.page--wide { max-width: 700px; }
+
+.sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.size {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.size__cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Шахматка показывает прозрачность подложки карточки. */
+.stage {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.05) 0% 25%, transparent 0% 50%)
+    0 0 / 24px 24px,
+    #14161a;
+  overflow-x: auto;
+}
+
+.stage iframe {
+  display: block;
+  border: 0;
+  background: transparent;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "obs-ym-playing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Оверлей текущего трека Яндекс.Музыки для OBS (Windows SMTC)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

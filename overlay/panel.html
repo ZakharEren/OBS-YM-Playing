@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing - панель</title>
+  <link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="head">
+      <span class="brand">OBS YM Playing</span>
+      <span class="status" id="status" data-state="off">
+        <i class="status__dot"></i><span class="status__text" id="status-text">-</span>
+      </span>
+    </header>
+
+    <section class="now" id="now" data-state="empty">
+      <div class="now__art" id="art" data-empty="true">
+        <img id="cover" alt="" hidden>
+        <svg class="now__placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 17V5.5l10-2V15"></path>
+          <circle cx="6.5" cy="17" r="2.5"></circle>
+          <circle cx="16.5" cy="15" r="2.5"></circle>
+        </svg>
+      </div>
+      <div class="now__meta">
+        <p class="now__title" id="title">Ничего не играет</p>
+        <p class="now__artist" id="artist"></p>
+        <div class="now__timeline">
+          <div class="bar"><div class="bar__fill" id="fill"></div></div>
+          <div class="times"><span id="elapsed">0:00</span><span id="remaining">0:00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn btn--primary" id="toggle" type="button">Выключить сервер</button>
+      <button class="btn" id="restart" type="button">Перезапустить</button>
+      <button class="btn btn--wide" id="settings" type="button">Настроить плеер</button>
+    </div>
+
+    <section class="link">
+      <span class="label">Ссылка для источника «Браузер» в OBS</span>
+      <div class="link__row">
+        <input class="link__input" id="url" readonly spellcheck="false" autocomplete="off">
+        <button class="btn btn--small" id="copy" type="button">Копировать</button>
+      </div>
+      <span class="label">Текст песни для Browser Source OBS</span>
+      <div class="link__row">
+        <input class="link__input" id="lyrics-url" readonly spellcheck="false" autocomplete="off">
+        <button class="btn btn--small" id="copy-lyrics" type="button">Копировать</button>
+      </div>
+      <span class="label">Плеер + текст песни для OBS</span>
+      <div class="link__row">
+        <input class="link__input" id="combined-url" readonly spellcheck="false" autocomplete="off">
+        <button class="btn btn--small" id="copy-combined" type="button">Копировать</button>
+      </div>
+      <p class="hint">Плеер: 420 × 110 · плеер + текст: 520 × 420 · прозрачный фон · <a href="/preview">превью размеров</a> · <a href="/lyrics">текст песни</a> · <a href="/lyrics-embed">текст для OBS</a> · <a href="/player-lyrics-settings">настройки плеера + текста</a></p>
+    </section>
+
+    <p class="message" id="message" hidden></p>
+  </main>
+
+  <script src="/panel.js"></script>
+</body>
+</html>

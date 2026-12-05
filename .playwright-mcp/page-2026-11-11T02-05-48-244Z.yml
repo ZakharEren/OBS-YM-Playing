@@ -1,0 +1,23 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: YM Now Playing
+    - generic [ref=e5]: Пауза
+  - generic [ref=e10]:
+    - paragraph [ref=e11]: run for the sky
+    - paragraph [ref=e12]: Deathbrain
+    - generic [ref=e16]:
+      - generic [ref=e17]: 0:37
+      - generic [ref=e18]: 3:38
+  - generic [ref=e19]:
+    - button "Выключить сервер" [ref=e20] [cursor=pointer]
+    - button "Перезапустить" [ref=e21] [cursor=pointer]
+    - button "Настроить плеер" [ref=e22] [cursor=pointer]
+  - generic [ref=e23]:
+    - generic [ref=e24]: Ссылка для источника «Браузер» в OBS
+    - generic [ref=e25]:
+      - textbox [ref=e26]: http://127.0.0.1:3000/
+      - button "Копировать" [ref=e27] [cursor=pointer]
+    - paragraph [ref=e28]:
+      - text: 420 × 110 · прозрачный фон ·
+      - link "превью размеров" [ref=e29] [cursor=pointer]:
+        - /url: /preview

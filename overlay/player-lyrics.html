@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing - плеер и текст песни</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/lyrics.css">
+  <link rel="stylesheet" href="/player-lyrics.css">
+</head>
+<body>
+  <main class="combined" id="combined" data-player-hidden="true" data-player-position="top" data-lyrics-state="idle">
+    <section class="card" id="card" data-combined="true" data-state="empty" data-pause-mode="dim" data-auto-hidden="true">
+      <div class="cover" id="cover" data-has-image="false">
+        <span class="cover__placeholder" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 17V5.5l10-2V15"></path>
+            <circle cx="6.5" cy="17" r="2.5"></circle>
+            <circle cx="16.5" cy="15" r="2.5"></circle>
+          </svg>
+        </span>
+        <img class="cover__img" id="cover-a" alt="">
+        <img class="cover__img" id="cover-b" alt="">
+      </div>
+      <div class="info">
+        <div class="meta" id="meta">
+          <div class="title" id="title"></div>
+          <div class="artist" id="artist"></div>
+        </div>
+        <div class="timeline">
+          <div class="bar"><div class="bar__fill" id="fill"></div></div>
+          <div class="times"><span class="time" id="elapsed">0:00</span><span class="time" id="remaining">0:00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyrics lyrics--embed" id="lyrics" data-combined="true" data-lyrics="loading" data-animation="smooth">
+      <header class="lyrics__head">
+        <div class="lyrics__track">
+          <p class="lyrics__title" id="lyrics-title">Ничего не играет</p>
+          <p class="lyrics__artist" id="lyrics-artist"></p>
+        </div>
+      </header>
+      <div class="lyrics__body" id="lyrics-body" data-state="empty">
+        <p class="lyrics__message" id="lyrics-message">Текст появится, когда заиграет трек.</p>
+        <div class="lyrics__lines" id="lyrics-lines" hidden></div>
+      </div>
+      <span id="lyrics-source" hidden></span>
+    </section>
+  </main>
+
+  <script src="/overlay.js"></script>
+  <script src="/lyrics.js"></script>
+</body>
+</html>

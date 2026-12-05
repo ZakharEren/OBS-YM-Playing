@@ -1,0 +1,31 @@
+{
+  "accent": "#ffcc00",
+  "text": "#f4f5f7",
+  "textDim": "#9ba1aa",
+  "panelBg": "#0b0c0e",
+  "panelBgOpacity": 78,
+  "radius": 12,
+  "fontScale": 100,
+  "showCover": true,
+  "showProgress": true,
+  "showArtist": true,
+  "showLyricsTitle": true,
+  "showLyricsArtist": true,
+  "lyricsAnimation": "smooth",
+  "showBorder": true,
+  "autoHide": false,
+  "autoHideSec": 5,
+  "pauseMode": "dim",
+  "combined": {
+    "playerPosition": "top",
+    "autoHide": false,
+    "autoHideSec": 5,
+    "showCover": true,
+    "showProgress": true,
+    "showArtist": true,
+    "showBorder": true,
+    "showLyricsTitle": true,
+    "showLyricsArtist": true,
+    "lyricsAnimation": "smooth"
+  }
+}

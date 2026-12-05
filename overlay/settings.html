@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>OBS YM Playing - настройка плеера</title>
+  <link rel="stylesheet" href="/settings.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <span class="brand">Настройка плеера</span>
+      <a class="back" href="/panel">← Панель</a>
+    </header>
+
+    <section class="preview">
+      <div class="preview__stage">
+        <iframe src="/" title="Предпросмотр оверлея" width="420" height="110"></iframe>
+      </div>
+      <p class="preview__hint">Предпросмотр соответствует выбранной вкладке; комбинированный источник показан в размере 520 × 420.</p>
+    </section>
+
+    <form class="form" id="form" novalidate>
+      <nav class="tabs" role="tablist" aria-label="Разделы настроек">
+        <button class="tab is-active" id="tab-general" type="button" role="tab" aria-selected="true" aria-controls="panel-general" data-tab="general">Общие</button>
+        <button class="tab" id="tab-player" type="button" role="tab" aria-selected="false" aria-controls="panel-player" data-tab="player">Плеер</button>
+        <button class="tab" id="tab-lyrics" type="button" role="tab" aria-selected="false" aria-controls="panel-lyrics" data-tab="lyrics">Текст песни</button>
+        <button class="tab" id="tab-combined" type="button" role="tab" aria-selected="false" aria-controls="panel-combined" data-tab="combined">Плеер + текст</button>
+      </nav>
+
+      <section class="tab-panel" id="panel-general" role="tabpanel" aria-labelledby="tab-general" data-tab-panel="general">
+        <fieldset class="group">
+          <legend class="group__title">Цвета</legend>
+          <label class="field">
+            <span class="field__name">Акцент (прогресс-бар)</span>
+            <input class="field__color" type="color" id="accent" value="#ffcc00">
+          </label>
+          <label class="field">
+            <span class="field__name">Основной текст</span>
+            <input class="field__color" type="color" id="text" value="#f4f5f7">
+          </label>
+          <label class="field">
+            <span class="field__name">Второстепенный текст</span>
+            <input class="field__color" type="color" id="textDim" value="#9ba1aa">
+          </label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Подложка</legend>
+          <label class="field">
+            <span class="field__name">Цвет</span>
+            <input class="field__color" type="color" id="panelBg" value="#0b0c0e">
+          </label>
+          <label class="field">
+            <span class="field__name">Прозрачность: <output id="panelBgOpacity-out">78%</output></span>
+            <input class="field__range" type="range" id="panelBgOpacity" min="0" max="100" step="1" value="78">
+          </label>
+          <p class="hint hint--wide">Прозрачность подложки применяется и к рамке; текст песни остаётся читаемым.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Форма и размер</legend>
+          <label class="field">
+            <span class="field__name">Скругление: <output id="radius-out">12px</output></span>
+            <input class="field__range" type="range" id="radius" min="0" max="24" step="1" value="12">
+          </label>
+          <label class="field">
+            <span class="field__name">Размер текста: <output id="fontScale-out">100%</output></span>
+            <input class="field__range" type="range" id="fontScale" min="70" max="140" step="5" value="100">
+          </label>
+        </fieldset>
+      </section>
+
+      <section class="tab-panel" id="panel-player" role="tabpanel" aria-labelledby="tab-player" data-tab-panel="player" hidden>
+        <fieldset class="group">
+          <legend class="group__title">Элементы</legend>
+          <label class="check"><input type="checkbox" id="showCover" checked> Обложка</label>
+          <label class="check"><input type="checkbox" id="showProgress" checked> Прогресс-бар и время</label>
+          <label class="check"><input type="checkbox" id="showArtist" checked> Исполнитель</label>
+          <label class="check"><input type="checkbox" id="showBorder" checked> Рамка карточки</label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Видимость</legend>
+          <label class="check check--wide"><input type="checkbox" id="autoHide"> Только при смене трека</label>
+          <label class="field">
+            <span class="field__name">Скрывать через: <output id="autoHideSec-out">5с</output></span>
+            <input class="field__range" type="range" id="autoHideSec" min="2" max="30" step="1" value="5">
+          </label>
+          <p class="hint hint--wide">Карточка появляется при смене трека и гаснет через указанное время.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">На паузе</legend>
+          <label class="check"><input type="radio" name="pauseMode" value="dim" checked> Затемнять</label>
+          <label class="check"><input type="radio" name="pauseMode" value="hide"> Скрывать карточку</label>
+          <label class="check"><input type="radio" name="pauseMode" value="none"> Показывать как есть</label>
+        </fieldset>
+      </section>
+
+      <section class="tab-panel" id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" data-tab-panel="lyrics" hidden>
+        <fieldset class="group">
+          <legend class="group__title">Текст песни</legend>
+          <label class="check"><input type="checkbox" id="showLyricsTitle" checked> Вывод названия песни</label>
+          <label class="check"><input type="checkbox" id="showLyricsArtist" checked> Вывод автора</label>
+          <label class="field field--wide">
+            <span class="field__name">Анимация строк</span>
+            <select class="field__select" id="lyricsAnimation">
+              <option value="smooth">Мягкое появление</option>
+              <option value="fade">Растворение</option>
+              <option value="karaoke">Караоке-подсветка</option>
+              <option value="none">Без анимации</option>
+            </select>
+          </label>
+          <p class="hint hint--wide">Прозрачность на вкладке «Общие» также влияет на текст песни.</p>
+        </fieldset>
+      </section>
+
+      <section class="tab-panel" id="panel-combined" role="tabpanel" aria-labelledby="tab-combined" data-tab-panel="combined" hidden>
+        <fieldset class="group">
+          <legend class="group__title">Расположение плеера</legend>
+          <label class="field field--wide">
+            <span class="field__name">Где показывать плеер</span>
+            <select class="field__select" id="combinedPlayerPosition">
+              <option value="top">Сверху текста</option>
+              <option value="bottom">Снизу текста</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Видимость плеера</legend>
+          <label class="check check--wide"><input type="checkbox" id="combinedAutoHide"> Только при смене трека</label>
+          <label class="field field--wide">
+            <span class="field__name">Скрывать через: <output id="combinedAutoHideSec-out">5с</output></span>
+            <input class="field__range" type="range" id="combinedAutoHideSec" min="2" max="30" step="1" value="5">
+          </label>
+          <p class="hint hint--wide">Когда плеер скрывается, текст песни плавно занимает его место.</p>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Элементы плеера</legend>
+          <label class="check"><input type="checkbox" id="combinedShowCover" checked> Обложка</label>
+          <label class="check"><input type="checkbox" id="combinedShowProgress" checked> Прогресс-бар и время</label>
+          <label class="check"><input type="checkbox" id="combinedShowArtist" checked> Исполнитель</label>
+          <label class="check"><input type="checkbox" id="combinedShowBorder" checked> Рамка карточки</label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend class="group__title">Текст песни</legend>
+          <label class="check"><input type="checkbox" id="combinedShowLyricsTitle" checked> Вывод названия песни</label>
+          <label class="check"><input type="checkbox" id="combinedShowLyricsArtist" checked> Вывод автора</label>
+          <label class="field field--wide">
+            <span class="field__name">Анимация строк</span>
+            <select class="field__select" id="combinedLyricsAnimation">
+              <option value="smooth">Мягкое появление</option>
+              <option value="fade">Растворение</option>
+              <option value="karaoke">Караоке-подсветка</option>
+              <option value="none">Без анимации</option>
+            </select>
+          </label>
+          <p class="hint hint--wide">Общие цвета, подложка, форма и размер задаются на вкладке «Общие».</p>
+        </fieldset>
+      </section>
+
+      <div class="actions">
+        <button class="btn btn--primary" id="save" type="submit" disabled>Сохранить</button>
+        <button class="btn" id="reset" type="button">Сбросить к стандартным</button>
+      </div>
+
+      <p class="message" id="message" hidden></p>
+      <p class="hint">После сохранения оверлей в OBS подхватит вид в течение пары секунд.
+        Настройки хранятся в <code>overlay-settings.json</code>.</p>
+    </form>
+  </main>
+
+  <script src="/settings.js"></script>
+</body>
+</html>

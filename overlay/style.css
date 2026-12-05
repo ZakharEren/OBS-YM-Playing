@@ -1,0 +1,243 @@
+/* OBS YM Playing - оформление оверлея.
+ *
+ * Всё, что нужно менять для кастомизации, собрано в блоке :root ниже.
+ * Размеры указаны в пикселях и рассчитаны на источник OBS ~420x110.
+ */
+
+:root {
+  /* Цвета */
+  --panel-bg: rgba(11, 12, 14, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --text: #f4f5f7;
+  --text-dim: #9ba1aa;
+  --accent: #ffcc00;
+  --bar-track: rgba(255, 255, 255, 0.14);
+
+  /* Геометрия */
+  --panel-radius: 12px;
+  --pad: 14px;
+  --gap: 14px;
+  --cover-size: 80px;
+  --cover-radius: 8px;
+  --bar-height: 3px;
+
+  /* Типографика */
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --title-size: 15px;
+  --artist-size: 12.5px;
+  --time-size: 10.5px;
+
+  /* Поведение */
+  --fade: 220ms;
+  --pause-opacity: 0.55;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Карточка занимает ровно тот размер, который задан источнику в OBS. */
+.card {
+  display: flex;
+  align-items: stretch;
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+  padding: var(--pad);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--panel-radius);
+  opacity: 1;
+  transition: opacity var(--fade) ease, transform var(--fade) ease;
+}
+
+/* --- состояния --- */
+
+.card[data-state="empty"] {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.card[data-state="paused"] { opacity: var(--pause-opacity); }
+.card[data-state="paused"][data-pause-mode="hide"] { opacity: 0; }
+.card[data-state="paused"][data-pause-mode="none"] { opacity: 1; }
+
+/* Рамка выключена в настройках или подложка полностью прозрачна -
+   тогда 1px-контур на пустом месте выглядит как артефакт. */
+.card[data-border="off"] { border-color: transparent; }
+
+/* Режим «только при смене трека»: overlay.js ставит атрибут через
+   autoHideSec после появления карточки. Должно перекрывать dim паузы. */
+.card[data-auto-hidden="true"] { opacity: 0; }
+
+/* --- обложка --- */
+
+.cover {
+  position: relative;
+  flex: 0 0 var(--cover-size);
+  align-self: center;
+  width: var(--cover-size);
+  height: var(--cover-size);
+  border-radius: var(--cover-radius);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cover__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.cover__img.is-active { opacity: 1; }
+
+.cover__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-dim);
+  opacity: 0.45;
+  transition: opacity 200ms ease;
+}
+
+.cover__placeholder svg {
+  width: 34%;
+  height: 34%;
+}
+
+.cover[data-has-image="true"] .cover__placeholder { opacity: 0; }
+
+/* --- текст --- */
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.meta.is-in { animation: meta-in 240ms ease both; }
+
+@keyframes meta-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+.title,
+.artist {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.title {
+  font-size: calc(var(--title-size) * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.011em;
+}
+
+.artist {
+  font-size: calc(var(--artist-size) * var(--font-scale, 1));
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+/* --- прогресс --- */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar {
+  position: relative;
+  height: var(--bar-height);
+  border-radius: 999px;
+  background: var(--bar-track);
+  overflow: hidden;
+}
+
+.bar__fill {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: calc(var(--time-size) * var(--font-scale, 1));
+  line-height: 1;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Кастомизация из панели: наборы data-атрибутов ставит overlay.js
+   из overlay-settings.json (GET /api/settings и postMessage из /settings). */
+.card[data-cover="off"] .cover { display: none; }
+.card[data-progress="off"] .timeline { display: none; }
+.card[data-artist="off"] .artist { display: none; }
+
+/* Мелкий источник: убираем всё, что мешает читаемости. */
+@media (max-width: 360px), (max-height: 96px) {
+  :root {
+    --pad: 10px;
+    --gap: 10px;
+    --cover-size: 54px;
+    --panel-radius: 9px;
+    --cover-radius: 6px;
+    --title-size: 13.5px;
+    --artist-size: 11.5px;
+    --time-size: 9.5px;
+  }
+}
+
+@media (max-width: 260px) {
+  :root { --cover-size: 0px; --gap: 0px; }
+  .cover { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .cover__img,
+  .cover__placeholder { transition: none; }
+  .meta.is-in { animation: none; }
+}

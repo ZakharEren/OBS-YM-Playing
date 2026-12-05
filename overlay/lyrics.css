@@ -1,0 +1,250 @@
+/* Страница текста песни. Отдельный Browser Source в OBS: фон прозрачный,
+   поэтому текст читается за счёт тени и полупрозрачной подложки. */
+
+:root {
+  --bg: #0b0c0e;
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #f4f5f7;
+  --muted: #9ba1aa;
+  --accent: #ffcc00;
+  --radius: 12px;
+  --pad: 16px;
+}
+
+* { box-sizing: border-box; }
+
+/* Author display rules (for example .lyrics__lines { display: flex }) override
+   the browser's default [hidden] rule unless hidden is stated explicitly. */
+[hidden] { display: none !important; }
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lyrics {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: var(--pad);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transform: translateY(0);
+  transition:
+    opacity 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 300ms ease,
+    border-radius 300ms ease;
+}
+
+.lyrics--embed .lyrics__badge { display: none !important; }
+.lyrics[data-lyrics="missing"],
+.lyrics[data-lyrics="loading"],
+.lyrics[data-lyrics="idle"] {
+  opacity: 0 !important;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+/* --- шапка --- */
+
+.lyrics__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.lyrics__track { min-width: 0; }
+
+.lyrics__title,
+.lyrics__artist {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lyrics__title { font-size: calc(14px * var(--font-scale, 1)); font-weight: 600; }
+.lyrics__artist { font-size: calc(12px * var(--font-scale, 1)); color: var(--muted); }
+
+.lyrics__badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* --- текст --- */
+
+.lyrics__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.lyrics__message {
+  margin: 0;
+  padding: 8px 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  color: var(--muted);
+}
+
+.lyrics__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-right: 4px;
+}
+
+.lyrics__lines::-webkit-scrollbar { display: none; }
+
+.lyrics__line {
+  font-size: calc(14px * var(--font-scale, 1));
+  line-height: 1.4;
+  color: var(--muted);
+  transform-origin: left center;
+  transition: color 180ms ease, opacity 180ms ease, transform 180ms ease, text-shadow 180ms ease;
+  --line-opacity: 0.7;
+  opacity: var(--line-opacity);
+}
+
+.lyrics__line.is-active {
+  --line-opacity: 1;
+  color: var(--text);
+  font-weight: 600;
+  transform: scale(1.025);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+}
+
+.lyrics[data-animation="smooth"] .lyrics__lines[data-synced="true"] .lyrics__line:not(.is-reached) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: none;
+}
+.lyrics[data-animation="smooth"] .lyrics__line.is-reached { animation-delay: 0ms; }
+
+.lyrics[data-animation="fade"] .lyrics__lines[data-synced="true"] .lyrics__line:not(.is-active) { display: none; }
+.lyrics[data-animation="fade"] .lyrics__lines[data-synced="true"] { justify-content: center; }
+.lyrics[data-animation="fade"] .lyrics__line.is-active {
+  transform: none;
+  animation: lyrics-line-fade 420ms ease both;
+}
+
+@keyframes lyrics-line-fade {
+  from { opacity: 0; }
+  to { opacity: var(--line-opacity, 0.7); }
+}
+
+.lyrics[data-animation="karaoke"] .lyrics__line.is-active:not([data-word-timed="true"]) {
+  color: var(--accent);
+  transform: scale(1.035);
+  text-shadow: 0 0 10px var(--accent);
+  animation-name: lyrics-karaoke-focus;
+}
+
+.lyrics__word {
+  transition: color 140ms ease, text-shadow 140ms ease;
+}
+
+.lyrics[data-animation="karaoke"] .lyrics__line[data-word-timed="true"].is-active {
+  color: var(--muted);
+  transform: none;
+  text-shadow: none;
+  animation: none;
+}
+
+.lyrics[data-animation="karaoke"] .lyrics__word.is-word-active {
+  color: var(--accent);
+  text-shadow: 0 0 10px var(--accent);
+  animation: lyrics-word-focus 260ms ease-out both;
+}
+
+@keyframes lyrics-word-focus {
+  from { text-shadow: 0 0 0 transparent; }
+  to { text-shadow: 0 0 10px var(--accent); }
+}
+
+@keyframes lyrics-karaoke-focus {
+  0% { transform: translateY(3px) scale(0.98); text-shadow: 0 0 0 transparent; }
+  60% { transform: translateY(0) scale(1.055); }
+  100% { transform: scale(1.035); }
+}
+
+.lyrics[data-animation="none"] .lyrics__line,
+.lyrics[data-animation="none"] .lyrics__line.is-active {
+  animation: none !important;
+  transition: none !important;
+  transform: none;
+  text-shadow: none;
+}
+.lyrics[data-animation="none"] .lyrics__lines { scroll-behavior: auto; }
+
+/* Без таймингов подсвечивать нечего: показываем ровным текстом. */
+.lyrics__lines[data-synced="false"] .lyrics__line {
+  --line-opacity: 0.92;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyrics,
+  .lyrics__line,
+  .lyrics__lines {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- подвал --- */
+
+.lyrics__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.lyrics__back {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lyrics__back:hover { color: var(--text); }
+
+/* В OBS-источнике подвал не нужен: ссылка на панель там не кликается. */
+@media (max-width: 320px), (max-height: 150px) {
+  .lyrics__foot { display: none; }
+  .lyrics { gap: 6px; padding: 10px; }
+  .lyrics__title { font-size: calc(12px * var(--font-scale, 1)); }
+  .lyrics__artist { font-size: calc(11px * var(--font-scale, 1)); }
+  .lyrics__line { font-size: calc(12px * var(--font-scale, 1)); }
+}
